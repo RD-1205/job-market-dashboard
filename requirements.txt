@@ -1,0 +1,22 @@
+# Data pipeline
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+
+# Model training
+scikit-learn
+joblib
+
+# API
+fastapi
+uvicorn[standard]
+pydantic
+
+# Frontend / analytics dashboard
+streamlit
+plotly
+
+# Testing
+pytest
+httpx

@@ -1,0 +1,28 @@
+{
+  "model_name": "HistGradientBoosting",
+  "features": [
+    "experience_level_salary_enc",
+    "work_type_salary_enc",
+    "state_salary_enc",
+    "job_category_salary_enc",
+    "company_name_salary_enc",
+    "remote_allowed"
+  ],
+  "cat_columns": [
+    "experience_level",
+    "work_type",
+    "state",
+    "job_category",
+    "company_name"
+  ],
+  "test_accuracy": 0.5461,
+  "cv_accuracy_mean": 0.5392,
+  "cv_accuracy_std": 0.0088,
+  "target_classes": [
+    "High ($80-120K)",
+    "Under $80K",
+    "Very High (>$120K)"
+  ],
+  "n_rows_trained": 18942,
+  "n_unique_companies": 7248
+}
