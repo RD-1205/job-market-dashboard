@@ -6,7 +6,11 @@ psycopg2-binary
 
 # Model training
 scikit-learn
+scipy
 joblib
+# Optional but recommended: train_model.py falls back to sklearn's
+# HistGradientBoosting if this isn't installed, at a small accuracy cost.
+lightgbm
 
 # API
 fastapi

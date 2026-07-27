@@ -82,6 +82,22 @@ class PredictionRequest(BaseModel):
             "average rather than erroring out."
         ),
     )
+    description: Optional[str] = Field(
+        default=None,
+        json_schema_extra={"example": "We are looking for an experienced engineer to lead..."},
+        description=(
+            "The full posting text. Optional, but this is the single biggest "
+            "accuracy lever the API has - the text stage is worth roughly 4.6 "
+            "accuracy points on the test set. Any salary figures in the text "
+            "are stripped before the model sees them, so pasting a posting "
+            "that already states its pay will not shortcut the prediction."
+        ),
+    )
+    skills_desc: Optional[str] = Field(
+        default=None,
+        json_schema_extra={"example": "Python, SQL, distributed systems, AWS"},
+        description="Free-text skill requirements, if the posting lists them separately.",
+    )
 
 
 class PredictionResponse(BaseModel):
@@ -128,5 +144,7 @@ def predict(payload: PredictionRequest):
         remote_allowed=payload.remote_allowed,
         location=payload.location,
         company_name=payload.company_name,
+        description=payload.description,
+        skills_desc=payload.skills_desc,
     )
     return result
